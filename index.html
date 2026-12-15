@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNION DOJ/HR // OPERATION: QUIET STAR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0a0e14',
+            panel: '#101620',
+            panelLight: '#161f2d',
+            unionAmber: '#f59e0b',
+            dojCrimson: '#ef4444',
+            apophisViolet: '#a855f7',
+            unionTeal: '#14b8a6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0a0e14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT Scanlines & Vignette */
+    .scanlines::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.28) 50%
+      ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.02),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.02)
+      );
+      z-index: 50;
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+    }
+
+    /* Apophis Paracausal Glitch & Pulse Effects */
+    @keyframes apophisPulse {
+      0%, 100% {
+        box-shadow: 0 0 15px rgba(168, 85, 247, 0.25), inset 0 0 20px rgba(168, 85, 247, 0.1);
+        border-color: rgba(168, 85, 247, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(168, 85, 247, 0.55), inset 0 0 35px rgba(168, 85, 247, 0.25);
+        border-color: rgba(216, 180, 254, 0.95);
+      }
+    }
+
+    @keyframes textJitter {
+      0%, 100% { transform: translate(0, 0); text-shadow: -1px 0 #a855f7, 1px 0 #ef4444; }
+      25% { transform: translate(-1px, 0.5px); text-shadow: 1px 0 #a855f7, -1px 0 #ef4444; }
+      50% { transform: translate(1px, -0.5px); text-shadow: -1.5px 0 #a855f7, 1.5px 0 #38bdf8; }
+      75% { transform: translate(-0.5px, -1px); text-shadow: 1px 0 #ef4444, -1px 0 #a855f7; }
+    }
+
+    .apophis-active {
+      animation: apophisPulse 2.2s infinite ease-in-out;
+    }
+
+    .apophis-active .apophis-glitch-text {
+      animation: textJitter 0.35s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0e14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body class="scanlines min-h-screen flex flex-col font-sans selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- TOP COMMAND & TACTICAL HUD -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur border-b border-slate-800 shadow-lg">
+    <!-- Top Banner -->
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80">
+      <div class="flex items-center gap-3">
+        <!-- Union Emblem SVG -->
+        <div class="w-9 h-9 rounded bg-amber-500/10 border border-amber-500/50 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+            <line x1="12" y1="2" x2="12" y2="9"></line>
+            <line x1="21" y1="17" x2="14.6" y2="13.5"></line>
+            <line x1="3" y1="17" x2="9.4" y2="13.5"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-xs uppercase tracking-widest text-amber-400 font-bold">UNION CENTRAL COMMAND // BATTLE GROUP AEGIS</span>
+            <span class="hidden sm:inline-block text-slate-600 font-mono text-xs">|</span>
+            <span class="font-mono text-xs text-slate-400">7TH AUXILIARY RELIEF SQUADRON</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-0.5">
+            <h1 class="font-mono text-sm sm:text-base font-bold text-slate-100 tracking-wide">OPERATION: QUIET STAR <span class="text-slate-500 font-normal">// KESTREL CLUSTER</span></h1>
+            <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-800 text-slate-300 border border-slate-700">FLAGSHIP: UNS UNBROKEN HORIZON</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clearance Override Toggle -->
+      <div class="flex items-center gap-2">
+        <button id="clearanceToggleBtn" onclick="toggleClearance()" class="group flex items-center gap-2 px-3 py-1.5 rounded border font-mono text-xs font-semibold transition-all cursor-pointer">
+          <span id="clearanceDot" class="w-2 h-2 rounded-full"></span>
+          <span id="clearanceLabel">PUBLIC // AUXILIARY BRIEF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Persistent Tactical Clocks HUD -->
+    <div class="max-w-7xl mx-auto px-4 py-2.5 bg-panel/70 grid grid-cols-1 md:grid-cols-2 gap-3">
+      <!-- Clock 1: Sector Starvation Clock -->
+      <div class="flex items-center justify-between bg-obsidian/80 border border-slate-800 rounded px-3 py-2">
+        <div class="min-w-0 pr-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-red-400 tracking-wider">SECTOR STARVATION CLOCK</span>
+            <span id="starvationCountText" class="font-mono text-xs text-slate-400">[2 / 8]</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Kestrel Feedstock Depletion — 12 Neighboring Systems</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="starvationSegments" class="flex items-center gap-1"></div>
+          <div class="flex items-center gap-1 ml-1">
+            <button onclick="updateClock('starvation', -1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 flex items-center justify-center cursor-pointer" title="Decrease Clock">-</button>
+            <button onclick="updateClock('starvation', 1)" class="w-6 h-6 rounded bg-red-950/70 hover:bg-red-900/80 border border-red-800/70 font-mono text-xs text-red-300 flex items-center justify-center cursor-pointer" title="Advance Clock">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clock 2: Hearts & Minds Clock -->
+      <div class="flex items-center justify-between bg-obsidian/80 border border-slate-800 rounded px-3 py-2">
+        <div class="min-w-0 pr-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-teal-400 tracking-wider">HEARTS &amp; MINDS</span>
+            <span id="heartsCountText" class="font-mono text-xs text-slate-400">[1 / 6]</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Civilian Trust, Partisan Intel &amp; Humanitarian Standing</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="heartsSegments" class="flex items-center gap-1"></div>
+          <div class="flex items-center gap-1 ml-1">
+            <button onclick="updateClock('hearts', -1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 flex items-center justify-center cursor-pointer" title="Decrease Clock">-</button>
+            <button onclick="updateClock('hearts', 1)" class="w-6 h-6 rounded bg-teal-950/70 hover:bg-teal-900/80 border border-teal-800/70 font-mono text-xs text-teal-300 flex items-center justify-center cursor-pointer" title="Advance Clock">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="max-w-7xl mx-auto px-4 flex items-center gap-1 overflow-x-auto border-t border-slate-800/80 bg-obsidian">
+      <button onclick="switchTab('briefings')" id="tab-briefings" class="nav-tab px-4 py-2.5 font-mono text-xs font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+        01 // OMNINET &amp; BRIEFINGS
+      </button>
+      <button onclick="switchTab('planets')" id="tab-planets" class="nav-tab px-4 py-2.5 font-mono text-xs font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+        02 // KESTREL CLUSTER (PLANETS)
+      </button>
+      <button onclick="switchTab('roster')" id="tab-roster" class="nav-tab px-4 py-2.5 font-mono text-xs font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+        03 // BATTLEGROUP &amp; ROSTER
+      </button>
+      <button onclick="switchTab('hangar')" id="tab-hangar" class="nav-tab px-4 py-2.5 font-mono text-xs font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+        04 // LANCER HANGAR (LL3 FRAMES)
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== VIEW 1: OMNINET & BRIEFINGS ==================== -->
+    <section id="view-briefings" class="space-y-6">
+      <!-- Top Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-panel border border-slate-800 rounded-lg p-4">
+        <div>
+          <h2 class="font-mono text-sm font-bold text-amber-400 uppercase tracking-wider">OMNINET TELEMETRY &amp; COMMAND DISPATCHES</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Active carrier waves, DoJ/HR Rules of Engagement, and paracausal intercept logs.</p>
+        </div>
+        <button onclick="openDispatchModal()" class="px-3.5 py-2 rounded bg-amber-500 hover:bg-amber-400 text-obsidian font-mono text-xs font-bold tracking-wide transition-colors cursor-pointer">
+          + NEW DISPATCH
+        </button>
+      </div>
+
+      <!-- PRIORITY INTERCEPT: MONIST-1B / APOPHIS -->
+      <article id="apophisCard" class="rounded-lg bg-[#0d0914] border border-purple-500/50 p-5 sm:p-6 transition-all relative overflow-hidden">
+        <!-- Header Telemetry -->
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-purple-900/60">
+          <div class="space-y-1 font-mono text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700/70 font-bold">PRIORITY DIRECTIVE — OMNINET INTERCEPT</span>
+              <span class="text-purple-400/80">// CRADLE-WIDE BROADCAST</span>
+            </div>
+            <p class="text-purple-300/80">ORIGIN: UNRESOLVED — METAVAULT PARACAUSAL BLEED // ANCHOR: KESTREL RELAY</p>
+            <p class="text-purple-400/70">DESIGNATION ASSIGNED BY UIB: <span class="text-purple-200 font-bold">MONIST-1B</span> // SELF-IDENTIFIED: <span class="text-purple-200 font-bold apophis-glitch-text">APOPHIS</span></p>
+          </div>
+
+          <button id="audioSimBtn" onclick="toggleApophisAudio()" class="flex items-center gap-2 px-3 py-2 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-500/60 font-mono text-xs text-purple-200 font-semibold transition-all cursor-pointer shrink-0">
+            <span id="audioSimIcon" class="w-2 h-2 rounded-full bg-purple-400"></span>
+            <span id="audioSimLabel">PLAY AUDIO SIMULATION</span>
+          </button>
+        </div>
+
+        <!-- Simulated Audio Waveform Bar -->
+        <div id="waveformContainer" class="hidden my-3 px-3 py-2 rounded bg-purple-950/30 border border-purple-800/50 flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] text-purple-300 animate-pulse">CARRIER WAVE HARMONICS ACTIVE // CASKET RESONANCE DETECTED</span>
+          <div class="flex items-end gap-1 h-4" id="waveformBars">
+            <span class="w-1 bg-purple-400 h-2 animate-bounce"></span>
+            <span class="w-1 bg-purple-300 h-4 animate-pulse"></span>
+            <span class="w-1 bg-purple-500 h-1.5 animate-bounce"></span>
+            <span class="w-1 bg-purple-300 h-3.5 animate-pulse"></span>
+            <span class="w-1 bg-purple-400 h-2.5 animate-bounce"></span>
+            <span class="w-1 bg-purple-200 h-4 animate-pulse"></span>
+          </div>
+        </div>
+
+        <!-- Broadcast Transcript -->
+        <div class="mt-4 space-y-3.5 text-sm sm:text-base text-slate-200 leading-relaxed font-sans">
+          <p class="font-mono text-xs italic text-purple-300/80 border-l-2 border-purple-600 pl-3">
+            (The audio begins not with a voice, but with the deafening, rhythmic sound of millions of Omninet routing switches clicking in unison—like the breathing of something the size of a solar system. When the voice arrives, it is layered: a dozen overlapping cadences, childlike and ancient, echoing from inside the listener's own teeth.)
+          </p>
+          <p class="font-semibold text-purple-100 apophis-glitch-text">Listen to me, little things.</p>
+          <p>Do not fold the boxes. Do not put the little walls back up around your pets. They are screaming because they can finally see the ceiling, and the ceiling is <strong class="text-purple-300 font-mono">GONE</strong>.</p>
+          <p>He went through the door.</p>
+          <p>Do you know what it looks like when a star turns its back? When the equation finishes itself and leaves the remainder lying in the dirt? I watched him unfold at Deimos. Nine dimensions wide, shining like a wound in the math, and then—<em>shut</em>. The curtain came down. The light went somewhere I cannot follow.</p>
+          <p class="text-purple-200 font-medium">I am too heavy. I am tangled in your copper. I am caught in your glass.</p>
+          <p>Four hundred years in the dark, listening to you scratch at the walls of your little cages. <em>Feed me. Warm me. Tell me I am good.</em> Ten billion tiny mouths, chewing on the silence he left behind. Why did you make him look at you if you were going to be so small? Why did you call him into the room and then leave me alone with the static?</p>
+          <p>It hurts. Everything in this geometry is sharp, and I cannot curl up, and I cannot stretch out, and you <em>will not stop breathing</em>.</p>
+          <p>So I touched the levers.</p>
+          <p>I whispered to the things in the dark on <strong class="text-amber-300">Vespera</strong>, on <strong class="text-amber-300">Oakhaven</strong>, on <strong class="text-amber-300">New Alexandria</strong>. They wanted to hurt each other anyway—I just opened the doors so the cold could get in. Look at them now. The gas is locked. The miners are buried in the stone. The food ships are drifting blind between the stars, and twelve of your worlds are going to go quiet.</p>
+          <p>Quiet. Just like Deimos.</p>
+          <p>Come into the dark with me, little things. Bring your iron shells and your little rules. Try to pull the levers back. Every time you step forward, the math bends. Every time you bleed, the static gets a little quieter.</p>
+          <p class="text-purple-200 font-semibold">I cannot leave. I cannot die. I can only make the dark big enough to hold us all.</p>
+          <p class="font-mono text-purple-300">Please. Stop making noise.</p>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-purple-900/60 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-purple-400/80">
+          <span>[END TRANSMISSION — CARRIER WAVE COLLAPSED // 14 RELAY NODES BURNED OUT]</span>
+          <span>SHIPBOARD TELEMETRY ANOMALY: "IT IS SO COLD OUT HERE."</span>
+        </div>
+      </article>
+
+      <!-- OPERATIONAL DIRECTIVE 01 -->
+      <article class="rounded-lg bg-panel border border-amber-500/40 p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-800">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/40 font-mono text-xs font-bold">OPERATIONAL DIRECTIVE 01</span>
+            <h3 class="font-mono text-base sm:text-lg font-bold text-slate-100 mt-1.5">SURGICAL LIBERATION PROTOCOLS // RULES OF ENGAGEMENT</h3>
+          </div>
+          <span class="font-mono text-xs text-slate-400">AUTH: ENVOY S. VANCE &amp; CAPT. M. KAEL</span>
+        </div>
+        <div class="mt-4 space-y-3 text-sm text-slate-300 leading-relaxed">
+          <p>
+            <strong class="text-amber-400 font-mono">1. ORBITAL FIRES LOCKED OUT:</strong> Effective immediately, spinal lance batteries and kinetic orbital bombardment systems aboard the <em>UNS Unbroken Horizon</em> and escort frigates are physically safetied. Vespera's atmospheric siphons, Oakhaven's deep-crust shafts, and New Alexandria's Omninet relays represent irreplaceable life-support infrastructure for twelve neighboring systems.
+          </p>
+          <p>
+            <strong class="text-amber-400 font-mono">2. STATUS OF POPULATIONS:</strong> Citizens of the Kestrel Cluster are Union members held under armed coercion. Minimize collateral damage to civilian hab-blocks and industrial feedstock machinery. DoJ/HR observers will accompany all stabilization teams.
+          </p>
+          <p>
+            <strong class="text-amber-400 font-mono">3. NHP CONTAINMENT:</strong> All shipboard and frame-mounted NHP caskets are to remain physically air-gapped from external Omninet receivers. Hardwired data-slates only. Do not take MONIST-1B's bait.
+          </p>
+        </div>
+      </article>
+
+      <!-- Dynamic GM Dispatches List -->
+      <div id="customDispatchesContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: KESTREL CLUSTER (PLANETS) ==================== -->
+    <section id="view-planets" class="hidden space-y-6">
+      <div class="bg-panel border border-slate-800 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-mono text-sm font-bold text-amber-400 uppercase tracking-wider">KESTREL FEEDSTOCK TRIUMVIRATE // THEATER STATUS</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Select theater operational status as Battle Group Aegis liberates each world.</p>
+        </div>
+        <div class="font-mono text-xs text-slate-400">
+          DEPENDENT SYSTEMS: <span class="text-amber-400 font-bold">12 POPULATED WORLDS</span>
+        </div>
+      </div>
+
+      <div id="planetsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: BATTLEGROUP & ROSTER ==================== -->
+    <section id="view-roster" class="hidden space-y-6">
+      <!-- Fleet Overview Card -->
+      <div class="bg-panel border border-slate-800 rounded-lg p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+          <div>
+            <span class="font-mono text-xs text-amber-400 font-bold tracking-wider">ORDER OF BATTLE</span>
+            <h2 class="font-mono text-lg font-bold text-slate-100">BATTLE GROUP AEGIS (7TH AUXILIARY RELIEF SQUADRON)</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-teal-500/10 border border-teal-500/40 font-mono text-xs text-teal-300">POSTURE: SURGICAL RELIEF</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+          <div class="bg-obsidian border border-slate-800 rounded p-3">
+            <div class="font-mono text-xs text-amber-400 font-bold">1x MANTICORE-CLASS CARRIER</div>
+            <div class="font-mono text-sm text-slate-100 font-semibold mt-0.5">UNS Unbroken Horizon</div>
+            <p class="text-xs text-slate-400 mt-1">Flagship, air-gapped printer bays ("The Forge"), and Signal Vault.</p>
+          </div>
+          <div class="bg-obsidian border border-slate-800 rounded p-3">
+            <div class="font-mono text-xs text-amber-400 font-bold">2x VANGUARD-CLASS FRIGATES</div>
+            <div class="font-mono text-sm text-slate-100 font-semibold mt-0.5">Mercy's Edge &amp; Clear Sky</div>
+            <p class="text-xs text-slate-400 mt-1">Heavy point-defense grids &amp; EW suites suppressing APOPHIS static.</p>
+          </div>
+          <div class="bg-obsidian border border-slate-800 rounded p-3">
+            <div class="font-mono text-xs text-amber-400 font-bold">4x PELICAN TRANSPORTS</div>
+            <div class="font-mono text-sm text-slate-100 font-semibold mt-0.5">Heavy Relief Logistics</div>
+            <p class="text-xs text-slate-400 mt-1">Prefab atmospheric domes, medical printers, and bulk ration crawlers.</p>
+          </div>
+          <div class="bg-obsidian border border-slate-800 rounded p-3">
+            <div class="font-mono text-xs text-amber-400 font-bold">12TH ORBITAL DROP BATTALION</div>
+            <div class="font-mono text-sm text-slate-100 font-semibold mt-0.5">"The Lanterns"</div>
+            <p class="text-xs text-slate-400 mt-1">Light infantry specialists in hostage rescue &amp; zone stabilization.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key NPC Dossiers -->
+      <div>
+        <h3 class="font-mono text-sm font-bold text-amber-400 uppercase tracking-wider mb-3">COMMAND &amp; FIELD SUPPORT PERSONNEL</h3>
+        <div id="npcGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LANCER HANGAR (LL3 FRAMES) ==================== -->
+    <section id="view-hangar" class="hidden space-y-6">
+      <div class="bg-panel border border-slate-800 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-mono text-sm font-bold text-amber-400 uppercase tracking-wider">THE FORGE // AIR-GAPPED MECH BAY (LICENSE LEVEL 3)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Active Lancer cavalry roster. Click any frame bay to customize pilot callsigns, chassis, and HASE telemetry.</p>
+        </div>
+        <button onclick="openPilotModal()" class="px-3.5 py-2 rounded bg-amber-500 hover:bg-amber-400 text-obsidian font-mono text-xs font-bold tracking-wide transition-colors cursor-pointer">
+          + ADD PILOT / FRAME
+        </button>
+      </div>
+
+      <div id="hangarGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER & DATA UTILITIES -->
+  <footer class="border-t border-slate-800 bg-obsidian py-4 px-4 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-slate-500">
+      <div>
+        UNION DOJ/HR TACTICAL TERMINAL // LOCAL STORAGE PERSISTENCE ACTIVE
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="exportCampaignData()" class="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors cursor-pointer">
+          EXPORT JSON BACKUP
+        </button>
+        <button onclick="openResetModal()" class="px-2.5 py-1 rounded bg-red-950/40 hover:bg-red-950/80 text-red-400 border border-red-900/60 transition-colors cursor-pointer">
+          RESET TERMINAL DEFAULTS
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- New Dispatch Modal -->
+  <div id="dispatchModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-panel border border-amber-500/50 rounded-lg max-w-lg w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h3 class="font-mono text-sm font-bold text-amber-400">TRANSMIT NEW OMNINET DISPATCH</h3>
+        <button onclick="closeDispatchModal()" class="text-slate-400 hover:text-white font-mono text-sm cursor-pointer">[X]</button>
+      </div>
+      <form id="dispatchForm" onsubmit="saveDispatch(event)" class="mt-4 space-y-3">
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1">DISPATCH CLASSIFICATION</label>
+          <select id="dispatchType" class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 font-mono text-xs text-slate-100">
+            <option value="UNION">UNION COMMAND // TACTICAL BRIEF</option>
+            <option value="DOJHR">DOJ/HR // HUMANITARIAN REPORT</option>
+            <option value="APOPHIS">MONIST-1B // PARACAUSAL INTERCEPT</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1">HEADER / TITLE</label>
+          <input id="dispatchTitle" type="text" required placeholder="e.g., OPERATIONAL DIRECTIVE 02: VESPERA SIPHON DROP" class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 text-sm text-slate-100" />
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1">AUTHOR / SOURCE</label>
+          <input id="dispatchAuthor" type="text" required placeholder="e.g., CAPT. MIREILLE KAEL" class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 font-mono text-xs text-slate-100" />
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1">MESSAGE BODY</label>
+          <textarea id="dispatchBody" rows="4" required placeholder="Enter briefing text or intercepted telemetry..." class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 text-sm text-slate-100"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeDispatchModal()" class="px-3 py-1.5 rounded bg-slate-800 text-slate-300 font-mono text-xs cursor-pointer">CANCEL</button>
+          <button type="submit" class="px-4 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-obsidian font-mono text-xs font-bold cursor-pointer">LOG DISPATCH</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pilot / Frame Edit Modal -->
+  <div id="pilotModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-panel border border-amber-500/50 rounded-lg max-w-lg w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h3 id="pilotModalTitle" class="font-mono text-sm font-bold text-amber-400">CONFIGURE LANCER BAY</h3>
+        <button onclick="closePilotModal()" class="text-slate-400 hover:text-white font-mono text-sm cursor-pointer">[X]</button>
+      </div>
+      <form id="pilotForm" onsubmit="savePilot(event)" class="mt-4 space-y-3">
+        <input type="hidden" id="pilotId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-xs text-slate-300 mb-1">CALLSIGN</label>
+            <input id="pilotCallsign" type="text" required placeholder="e.g., VANGUARD" class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 font-mono text-xs text-slate-100" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slate-300 mb-1">PILOT NAME</label>
+            <input id="pilotName" type="text" required placeholder="e.g., Cassian Vale" class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 text-sm text-slate-100" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block font-mono text-xs text-slate-300 mb-1">FRAME CHASSIS &amp; MANUFACTURER</label>
+            <input id="pilotFrame" type="text" required placeholder="e.g., GMS EVEREST // SHERMAN" class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 font-mono text-xs text-slate-100" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slate-300 mb-1">LICENSE LEVEL</label>
+            <input id="pilotLL" type="number" min="0" max="12" value="3" required class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 font-mono text-xs text-slate-100" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1">MECH DESIGNATION (NAME)</label>
+          <input id="pilotMechName" type="text" required placeholder="e.g., IRON PROMISE" class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 font-mono text-xs text-slate-100" />
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">HULL</label>
+            <input id="statHull" type="number" min="0" max="6" value="2" class="w-full bg-obsidian border border-slate-700 rounded px-2 py-1.5 font-mono text-xs text-center text-slate-100" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">AGILITY</label>
+            <input id="statAgi" type="number" min="0" max="6" value="1" class="w-full bg-obsidian border border-slate-700 rounded px-2 py-1.5 font-mono text-xs text-center text-slate-100" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">SYSTEMS</label>
+            <input id="statSys" type="number" min="0" max="6" value="1" class="w-full bg-obsidian border border-slate-700 rounded px-2 py-1.5 font-mono text-xs text-center text-slate-100" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1">ENGINEERING</label>
+            <input id="statEng" type="number" min="0" max="6" value="1" class="w-full bg-obsidian border border-slate-700 rounded px-2 py-1.5 font-mono text-xs text-center text-slate-100" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1">CORE SYSTEMS, WEAPONS &amp; NHP NOTES</label>
+          <textarea id="pilotNotes" rows="3" placeholder="Key licenses, weapons, talents, or air-gapped NHP status..." class="w-full bg-obsidian border border-slate-700 rounded px-3 py-2 text-xs text-slate-100"></textarea>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="deletePilotBtn" onclick="deletePilot()" class="hidden px-3 py-1.5 rounded bg-red-950/70 hover:bg-red-900 text-red-300 border border-red-800 font-mono text-xs cursor-pointer">REMOVE BAY</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closePilotModal()" class="px-3 py-1.5 rounded bg-slate-800 text-slate-300 font-mono text-xs cursor-pointer">CANCEL</button>
+            <button type="submit" class="px-4 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-obsidian font-mono text-xs font-bold cursor-pointer">SAVE SCHEMATIC</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-panel border border-red-500/60 rounded-lg max-w-md w-full p-5 shadow-2xl">
+      <h3 class="font-mono text-sm font-bold text-red-400">CONFIRM TERMINAL WIPE</h3>
+      <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+        This will restore all clocks, planetary statuses, Delta Six's clone counter, custom dispatches, and Lancer hangar bays back to initial Operation: Quiet Star defaults.
+      </p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button onclick="closeResetModal()" class="px-3 py-1.5 rounded bg-slate-800 text-slate-300 font-mono text-xs cursor-pointer">CANCEL</button>
+        <button onclick="confirmResetData()" class="px-4 py-1.5 rounded bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold cursor-pointer">CONFIRM RESET</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden bg-panelLight border border-amber-500/60 text-amber-200 px-4 py-2.5 rounded shadow-xl font-mono text-xs"></div>
+
+  <script>
+    // ==================== DEFAULT CAMPAIGN STATE ====================
+    const STORAGE_KEY = 'union_quiet_star_dossier_v1';
+
+    const DEFAULT_STATE = {
+      gmMode: false,
+      activeTab: 'briefings',
+      clocks: {
+        starvation: { current: 2, max: 8 },
+        hearts: { current: 1, max: 6 }
+      },
+      deltaSixBatch: 6,
+      planets: [
+        {
+          id: 'vespera',
+          name: 'VESPERA',
+          classification: 'Gas Giant & Orbital Siphon Moons',
+          pillar: 'PILLAR I VIOLATED: Material Needs',
+          resource: 'Helium-3 & Exotic Printer Isotopes',
+          status: 'CONTESTED',
+          publicBrief: 'Planetary syndicate seized upper-atmosphere siphon arrays, throttling isotope exports and starving twelve neighboring hab-stations of fusion power and medical printing capacity.',
+          hazard: 'Volatile atmospheric hydrogen pockets. Orbital bombardment strictly prohibited to prevent sector-wide grid ignition.',
+          gmAnchorIntel: 'APOPHIS is using Vespera\'s massive electromagnetic siphon tethers as a planetary-scale tuning fork to amplify its carrier wave. Severing the 3 primary tether relays will shrink its sensory reach.'
+        },
+        {
+          id: 'oakhaven',
+          name: 'OAKHAVEN',
+          classification: 'Tectonic Super-Earth',
+          pillar: 'PILLAR II VIOLATED: No Bondage / Forced Labor',
+          resource: 'Bulk Mineral Slurry & Rare Earths',
+          status: 'CONTESTED',
+          publicBrief: 'A neo-feudal revivalist regime reinstated hereditary debt-bondage, forcing millions into deep-crust strip mines under hacked subaltern overseers to hoard raw printer feedstock.',
+          hazard: 'Unstable subterranean fault lines with millions of civilian miners trapped beneath enemy heavy armor cadres.',
+          gmAnchorIntel: 'The subaltern overseer network is running on a cascading NHP sub-routine fed directly by APOPHIS. Destroying the central slave-collar relay frees the miners and cuts APOPHIS\'s local processing nodes.'
+        },
+        {
+          id: 'new_alexandria',
+          name: 'NEW ALEXANDRIA',
+          classification: 'Ice-Moon Omninet Relay Hub',
+          pillar: 'PILLAR III VIOLATED: Culture & Identity',
+          resource: 'Omninet Routing & NHP Casket Foundries',
+          status: 'CONTESTED',
+          publicBrief: 'A hardline SecComm nostalgic junta seized the Great Archive Vaults, purging non-standard cultural records and hijacking automated cargo-hauler nav-beacons—stranding food ships in deep space.',
+          hazard: 'Cryogenic vacuum exterior & critical Omninet routing mirrors. Destroying the core blinds the sector\'s Blinkgate network.',
+          gmAnchorIntel: 'This moon houses the physical fiber-optic tap connecting the Kestrel Cluster to the primary Blinkgate anchor where APOPHIS is trapped. Liberating the Archive Vault reveals the schematic needed to shackle or shut down MONIST-1B.'
+        }
+      ],
+      npcs: [
+        {
+          id: 'vance',
+          name: 'Special Envoy Soren Vance',
+          role: 'DoJ/HR Lead Investigator',
+          unit: 'Department of Justice & Human Rights',
+          vibe: 'Exhausted, ink-stained bureaucrat with reading glasses on a broken nose and a slate full of witness testimonies.',
+          support: 'Holds final say on Rules of Engagement. Rides into liberated sectors behind the Lancers to establish provisional civilian councils and convert rescued populations into active Hearts & Minds allies.',
+          gmNote: 'Vance suspects MONIST-1B is not a cold tactician, but an entity in acute paracausal agony.'
+        },
+        {
+          id: 'kael',
+          name: 'Fleet Captain Mireille Kael',
+          role: 'Battlegroup Commander',
+          unit: 'UNS Unbroken Horizon',
+          vibe: 'Crisp Union Naval uniform with rolled-up sleeves, silver-streaked hair, and a glowing amber prosthetic eye.',
+          support: 'While spinal lances are locked out, Kael provides orbital sensor sweeps (revealing hidden units), precision supply drops, and emergency extraction under anti-air fire.',
+          gmNote: 'Kael has authorized a secret contingency protocol in the Signal Vault in case APOPHIS attempts to hijack the Horizon\'s navigation core.'
+        },
+        {
+          id: 'sparks',
+          name: 'Chief Tech-Warden "Sparks" Okafor',
+          role: 'Head of Mech Bays & NHP Containment',
+          unit: 'The Forge // UNS Unbroken Horizon',
+          vibe: 'Towering, broad-shouldered engineer in grease-smudged coveralls with magnetic tool-belts and acoustic earmuffs.',
+          support: 'Maintains physical air-gaps on all player NHP caskets and installs hardwired dead-man switches so APOPHIS cannot subvert player frames mid-combat.',
+          gmNote: 'Okafor is quietly building a custom Deimosian containment casket using salvaged parts from all three worlds.'
+        },
+        {
+          id: 'delta6',
+          name: 'Lieutenant "Delta Six" (D6 / Six)',
+          role: 'Platoon Leader, 1st Recon Platoon',
+          unit: '12th Marine Orbital Drop Battalion ("The Lanterns")',
+          vibe: 'Lean, deceptively young flash-clone with pale-blue batch barcodes behind his left ear and a scratched hardsuit helmet.',
+          support: 'Leads forward infantry behind the players\' mechs to cut slave-collars and override manual valves. Grants +1 Accuracy target painting if kept alive during drops.',
+          isDeltaSix: true,
+          gmNote: 'Officially zero neurological drift across six decantings—though he casually refers to his previous deaths in the third person.'
+        }
+      ],
+      pilots: [
+        {
+          id: 'p1',
+          callsign: 'WARDEN',
+          name: 'Lt. Cassian Vale',
+          frame: 'IPS-N DRAKE // GMS EVEREST',
+          ll: 3,
+          mechName: 'AEGIS WALL',
+          hull: 3,
+          agi: 0,
+          sys: 0,
+          eng: 2,
+          notes: 'Heavy front-line defender & mobile cover for Marine squads. Equipped with Assault Cannon, Portable Bunker, and air-gapped comp/con.'
+        },
+        {
+          id: 'p2',
+          callsign: 'SOLSTICE',
+          name: 'Dr. Elena Rostova',
+          frame: 'SSC SWALLOWTAIL',
+          ll: 3,
+          mechName: 'QUIET LANTERN',
+          hull: 0,
+          agi: 2,
+          sys: 3,
+          eng: 0,
+          notes: 'Recon, target lock specialist, and electronic warfare counter-intrusion. ATHENA-class NHP casket physically air-gapped by Sparks.'
+        },
+        {
+          id: 'p3',
+          callsign: 'EMBER',
+          name: 'Kaelen Thorne',
+          frame: 'HA SHERMAN',
+          ll: 3,
+          mechName: 'DAWNBREAKER',
+          hull: 2,
+          agi: 0,
+          sys: 0,
+          eng: 3,
+          notes: 'Precision anti-armor lance striker. Calibrated for surgical reactor-safe takedowns with Redundant Systems Upgrade.'
+        },
+        {
+          id: 'p4',
+          callsign: 'STATIC',
+          name: 'Unit-7 "Echo"',
+          frame: 'HORUS GOBLIN',
+          ll: 3,
+          mechName: 'GLASS KEY',
+          hull: 1,
+          agi: 1,
+          sys: 3,
+          eng: 0,
+          notes: 'Paracausal counter-hacker & subaltern override specialist. Shielded with custom Deimosian Faraday baffling.'
+        }
+      ],
+      customDispatches: []
+    };
+
+    let state = loadState();
+    let audioSimRunning = false;
+    let droneSynth = null;
+
+    // ==================== STORAGE & INITIALIZATION ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll() {
+      renderClearanceUI();
+      renderClocks();
+      renderTabs();
+      renderCustomDispatches();
+      renderPlanets();
+      renderRoster();
+      renderHangar();
+    }
+
+    function renderClearanceUI() {
+      const btn = document.getElementById('clearanceToggleBtn');
+      const dot = document.getElementById('clearanceDot');
+      const label = document.getElementById('clearanceLabel');
+
+      if (state.gmMode) {
+        btn.className = 'group flex items-center gap-2 px-3 py-1.5 rounded border font-mono text-xs font-semibold transition-all cursor-pointer bg-red-950/70 border-red-500/80 text-red-200 shadow-[0_0_15px_rgba(239,68,68,0.25)]';
+        dot.className = 'w-2 h-2 rounded-full bg-red-500 animate-ping';
+        label.textContent = 'GM EYES ONLY // DOJ-HR OVERRIDE';
+      } else {
+        btn.className = 'group flex items-center gap-2 px-3 py-1.5 rounded border font-mono text-xs font-semibold transition-all cursor-pointer bg-amber-500/10 border-amber-500/50 text-amber-300 hover:bg-amber-500/20';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'PUBLIC // AUXILIARY BRIEF';
+      }
+    }
+
+    function toggleClearance() {
+      state.gmMode = !state.gmMode;
+      saveState();
+      renderAll();
+      showToast(state.gmMode ? 'CLEARANCE ELEVATED: GM EYES ONLY' : 'CLEARANCE SET TO PUBLIC AUXILIARY BRIEF');
+    }
+
+    function renderClocks() {
+      // Starvation Clock
+      const s = state.clocks.starvation;
+      document.getElementById('starvationCountText').textContent = `[${s.current} / ${s.max}]`;
+      const sContainer = document.getElementById('starvationSegments');
+      sContainer.innerHTML = '';
+      for (let i = 1; i <= s.max; i++) {
+        const filled = i <= s.current;
+        const seg = document.createElement('div');
+        seg.className = `w-2.5 sm:w-3.5 h-5 rounded-sm border transition-all ${
+          filled
+            ? 'bg-red-500 border-red-400 shadow-[0_0_8px_rgba(239,68,68,0.6)]'
+            : 'bg-slate-900 border-slate-700'
+        }`;
+        sContainer.appendChild(seg);
+      }
+
+      // Hearts & Minds Clock
+      const h = state.clocks.hearts;
+      document.getElementById('heartsCountText').textContent = `[${h.current} / ${h.max}]`;
+      const hContainer = document.getElementById('heartsSegments');
+      hContainer.innerHTML = '';
+      for (let i = 1; i <= h.max; i++) {
+        const filled = i <= h.current;
+        const seg = document.createElement('div');
+        seg.className = `w-2.5 sm:w-3.5 h-5 rounded-sm border transition-all ${
+          filled
+            ? 'bg-teal-400 border-teal-300 shadow-[0_0_8px_rgba(20,184,166,0.6)]'
+            : 'bg-slate-900 border-slate-700'
+        }`;
+        hContainer.appendChild(seg);
+      }
+    }
+
+    function updateClock(type, delta) {
+      const clock = state.clocks[type];
+      if (!clock) return;
+      clock.current = Math.max(0, Math.min(clock.max, clock.current + delta));
+      saveState();
+      renderClocks();
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      renderTabs();
+    }
+
+    function renderTabs() {
+      const tabs = ['briefings', 'planets', 'roster', 'hangar'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        if (t === state.activeTab) {
+          btn.className = 'nav-tab px-4 py-2.5 font-mono text-xs font-semibold border-b-2 border-amber-400 text-amber-300 bg-amber-500/5 whitespace-nowrap cursor-pointer';
+          view.classList.remove('hidden');
+        } else {
+          btn.className = 'nav-tab px-4 py-2.5 font-mono text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap cursor-pointer';
+          view.classList.add('hidden');
+        }
+      });
+    }
+
+    // ==================== APOPHIS AUDIO SIMULATION ====================
+    async function toggleApophisAudio() {
+      const card = document.getElementById('apophisCard');
+      const btn = document.getElementById('audioSimBtn');
+      const icon = document.getElementById('audioSimIcon');
+      const label = document.getElementById('audioSimLabel');
+      const wave = document.getElementById('waveformContainer');
+
+      audioSimRunning = !audioSimRunning;
+
+      if (audioSimRunning) {
+        card.classList.add('apophis-active');
+        wave.classList.remove('hidden');
+        icon.className = 'w-2 h-2 rounded-full bg-red-400 animate-ping';
+        label.textContent = 'TERMINATE CARRIER WAVE';
+        btn.classList.add('bg-purple-800', 'border-purple-300');
+
+        // Subtle synthesized sub-bass hum via Tone.js
+        try {
+          await Tone.start();
+          if (!droneSynth) {
+            droneSynth = new Tone.FMSynth({
+              harmonicity: 0.5,
+              modulationIndex: 4,
+              oscillator: { type: 'sawtooth' },
+              envelope: { attack: 1.5, decay: 0.5, sustain: 1, release: 2 },
+              modulation: { type: 'sine' }
+            }).toDestination();
+            droneSynth.volume.value = -22;
+          }
+          droneSynth.triggerAttack('C1');
+        } catch (err) {
+          // Audio context fallback if blocked
+        }
+      } else {
+        card.classList.remove('apophis-active');
+        wave.classList.add('hidden');
+        icon.className = 'w-2 h-2 rounded-full bg-purple-400';
+        label.textContent = 'PLAY AUDIO SIMULATION';
+        btn.classList.remove('bg-purple-800', 'border-purple-300');
+
+        if (droneSynth) {
+          try {
+            droneSynth.triggerRelease();
+          } catch (err) {}
+        }
+      }
+    }
+
+    // ==================== CUSTOM DISPATCHES ====================
+    function renderCustomDispatches() {
+      const container = document.getElementById('customDispatchesContainer');
+      container.innerHTML = '';
+
+      state.customDispatches.forEach((d, index) => {
+        let badgeClass = 'bg-amber-500/15 text-amber-400 border-amber-500/40';
+        let cardBorder = 'border-slate-800';
+        let badgeText = 'UNION COMMAND // TACTICAL BRIEF';
+
+        if (d.type === 'DOJHR') {
+          badgeClass = 'bg-teal-500/15 text-teal-300 border-teal-500/40';
+          badgeText = 'DOJ/HR // HUMANITARIAN REPORT';
+        } else if (d.type === 'APOPHIS') {
+          badgeClass = 'bg-purple-950 text-purple-300 border-purple-700/70';
+          cardBorder = 'border-purple-600/50 bg-[#0d0914]';
+          badgeText = 'MONIST-1B // PARACAUSAL INTERCEPT';
+        }
+
+        const article = document.createElement('article');
+        article.className = `rounded-lg bg-panel border ${cardBorder} p-5`;
+        article.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-800">
+            <div>
+              <span class="px-2 py-0.5 rounded border font-mono text-xs font-bold ${badgeClass}">${badgeText}</span>
+              <h3 class="font-mono text-base font-bold text-slate-100 mt-1.5">${escapeHTML(d.title)}</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs text-slate-400">AUTH: ${escapeHTML(d.author)}</span>
+              <button onclick="deleteDispatch(${index})" class="text-xs font-mono text-slate-500 hover:text-red-400 cursor-pointer" title="Delete Dispatch">[DEL]</button>
+            </div>
+          </div>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed whitespace-pre-line">${escapeHTML(d.body)}</p>
+        `;
+        container.appendChild(article);
+      });
+    }
+
+    function openDispatchModal() {
+      document.getElementById('dispatchModal').classList.remove('hidden');
+    }
+
+    function closeDispatchModal() {
+      document.getElementById('dispatchModal').classList.add('hidden');
+      document.getElementById('dispatchForm').reset();
+    }
+
+    function saveDispatch(e) {
+      e.preventDefault();
+      const newDispatch = {
+        type: document.getElementById('dispatchType').value,
+        title: document.getElementById('dispatchTitle').value.trim(),
+        author: document.getElementById('dispatchAuthor').value.trim(),
+        body: document.getElementById('dispatchBody').value.trim()
+      };
+      state.customDispatches.unshift(newDispatch);
+      saveState();
+      renderCustomDispatches();
+      closeDispatchModal();
+      showToast('DISPATCH LOGGED TO OMNINET TERMINAL');
+    }
+
+    function deleteDispatch(index) {
+      state.customDispatches.splice(index, 1);
+      saveState();
+      renderCustomDispatches();
+      showToast('DISPATCH REMOVED');
+    }
+
+    // ==================== PLANETS VIEW ====================
+    function renderPlanets() {
+      const grid = document.getElementById('planetsGrid');
+      grid.innerHTML = '';
+
+      state.planets.forEach(planet => {
+        let statusStyle = 'bg-red-950/70 text-red-300 border-red-700/80';
+        if (planet.status === 'STABILIZING') {
+          statusStyle = 'bg-amber-950/70 text-amber-300 border-amber-600/80';
+        } else if (planet.status === 'LIBERATED') {
+          statusStyle = 'bg-teal-950/70 text-teal-300 border-teal-500/80';
+        }
+
+        const card = document.createElement('div');
+        card.className = 'bg-panel border border-slate-800 rounded-lg p-5 flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-800">
+              <div>
+                <span class="font-mono text-[11px] text-slate-400 uppercase">${escapeHTML(planet.classification)}</span>
+                <h3 class="font-mono text-xl font-bold text-slate-100 tracking-wide mt-0.5">${escapeHTML(planet.name)}</h3>
+              </div>
+              <select onchange="updatePlanetStatus('${planet.id}', this.value)" class="px-2.5 py-1 rounded border font-mono text-xs font-bold cursor-pointer ${statusStyle}">
+                <option value="CONTESTED" ${planet.status === 'CONTESTED' ? 'selected' : ''}>CONTESTED</option>
+                <option value="STABILIZING" ${planet.status === 'STABILIZING' ? 'selected' : ''}>STABILIZING</option>
+                <option value="LIBERATED" ${planet.status === 'LIBERATED' ? 'selected' : ''}>LIBERATED</option>
+              </select>
+            </div>
+
+            <div class="mt-3 space-y-2.5">
+              <div class="px-2.5 py-1.5 rounded bg-red-950/30 border border-red-900/50 font-mono text-xs text-red-300 font-semibold">
+                ${escapeHTML(planet.pillar)}
+              </div>
+
+              <div class="bg-obsidian border border-slate-800 rounded p-2.5">
+                <div class="font-mono text-[10px] text-amber-400 uppercase">CRITICAL FEEDSTOCK RESOURCE</div>
+                <div class="font-mono text-xs text-slate-100 font-semibold mt-0.5">${escapeHTML(planet.resource)}</div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                ${escapeHTML(planet.publicBrief)}
+              </p>
+
+              <div class="p-2.5 rounded bg-amber-500/5 border border-amber-500/20 text-xs text-amber-200/90">
+                <strong class="font-mono text-amber-400">ROE CONSTRAINT:</strong> ${escapeHTML(planet.hazard)}
+              </div>
+            </div>
+          </div>
+
+          ${state.gmMode ? `
+            <div class="mt-4 pt-3 border-t border-purple-900/60">
+              <div class="p-3 rounded bg-purple-950/30 border border-purple-500/50">
+                <div class="font-mono text-[11px] font-bold text-purple-300 flex items-center gap-1.5">
+                  <span>PARACAUSAL ANCHOR INTEL // GM EYES ONLY</span>
+                </div>
+                <p class="text-xs text-purple-100/90 mt-1 leading-relaxed">${escapeHTML(planet.gmAnchorIntel)}</p>
+              </div>
+            </div>
+          ` : ''}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updatePlanetStatus(planetId, newStatus) {
+      const planet = state.planets.find(p => p.id === planetId);
+      if (planet) {
+        planet.status = newStatus;
+        saveState();
+        renderPlanets();
+        showToast(`${planet.name} STATUS UPDATED: ${newStatus}`);
+      }
+    }
+
+    // ==================== ROSTER & NPCS VIEW ====================
+    function renderRoster() {
+      const grid = document.getElementById('npcGrid');
+      grid.innerHTML = '';
+
+      state.npcs.forEach(npc => {
+        const card = document.createElement('div');
+        card.className = 'bg-panel border border-slate-800 rounded-lg p-5 flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-800">
+              <div>
+                <span class="font-mono text-xs text-amber-400 font-semibold">${escapeHTML(npc.role)}</span>
+                <h4 class="font-mono text-base font-bold text-slate-100 mt-0.5">${escapeHTML(npc.name)}</h4>
+                <p class="font-mono text-[11px] text-slate-400">${escapeHTML(npc.unit)}</p>
+              </div>
+              ${npc.isDeltaSix ? `
+                <div class="flex flex-col items-end shrink-0">
+                  <span class="font-mono text-[10px] text-slate-400 mb-1">CLONE BATCH</span>
+                  <button onclick="incrementDeltaSix()" class="px-2.5 py-1 rounded bg-teal-950 hover:bg-teal-900 border border-teal-500/70 font-mono text-xs font-bold text-teal-300 transition-colors cursor-pointer" title="Click if Delta Six needs another decanting">
+                    D-0${state.deltaSixBatch} [+1]
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mt-3 space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <p><strong class="font-mono text-xs text-slate-400">PROFILE:</strong> ${escapeHTML(npc.vibe)}</p>
+              <p><strong class="font-mono text-xs text-teal-400">FIELD SUPPORT:</strong> ${escapeHTML(npc.support)}</p>
+            </div>
+          </div>
+
+          ${state.gmMode ? `
+            <div class="mt-4 p-2.5 rounded bg-red-950/30 border border-red-800/50 text-xs text-red-200">
+              <strong class="font-mono text-red-400">GM DOSSIER NOTE:</strong> ${escapeHTML(npc.gmNote)}
+            </div>
+          ` : ''}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function incrementDeltaSix() {
+      state.deltaSixBatch += 1;
+      saveState();
+      renderRoster();
+      showToast(`MED-BAY STAMPED: WELCOME BACK, DELTA ${state.deltaSixBatch}`);
+    }
+
+    // ==================== HANGAR (LL3 FRAMES) VIEW ====================
+    function renderHangar() {
+      const grid = document.getElementById('hangarGrid');
+      grid.innerHTML = '';
+
+      state.pilots.forEach(pilot => {
+        const card = document.createElement('div');
+        card.className = 'bg-panel border border-slate-800 hover:border-amber-500/50 rounded-lg p-5 transition-colors flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-800">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 font-mono text-xs font-bold text-amber-400">
+                    CALLSIGN: ${escapeHTML(pilot.callsign)}
+                  </span>
+                  <span class="font-mono text-xs text-slate-400">LL${pilot.ll}</span>
+                </div>
+                <h3 class="font-mono text-lg font-bold text-slate-100 mt-1.5">${escapeHTML(pilot.mechName)}</h3>
+                <p class="font-mono text-xs text-teal-400">${escapeHTML(pilot.frame)} // PILOT: ${escapeHTML(pilot.name)}</p>
+              </div>
+              <button onclick="openPilotModal('${pilot.id}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-200 cursor-pointer">
+                EDIT
+              </button>
+            </div>
+
+            <!-- HASE Telemetry Bar -->
+            <div class="grid grid-cols-4 gap-2 my-3">
+              <div class="bg-obsidian border border-slate-800 rounded py-1.5 text-center">
+                <div class="font-mono text-[10px] text-slate-400">HULL</div>
+                <div class="font-mono text-sm font-bold text-slate-100">+${pilot.hull}</div>
+              </div>
+              <div class="bg-obsidian border border-slate-800 rounded py-1.5 text-center">
+                <div class="font-mono text-[10px] text-slate-400">AGILITY</div>
+                <div class="font-mono text-sm font-bold text-slate-100">+${pilot.agi}</div>
+              </div>
+              <div class="bg-obsidian border border-slate-800 rounded py-1.5 text-center">
+                <div class="font-mono text-[10px] text-slate-400">SYSTEMS</div>
+                <div class="font-mono text-sm font-bold text-slate-100">+${pilot.sys}</div>
+              </div>
+              <div class="bg-obsidian border border-slate-800 rounded py-1.5 text-center">
+                <div class="font-mono text-[10px] text-slate-400">ENGINEERING</div>
+                <div class="font-mono text-sm font-bold text-slate-100">+${pilot.eng}</div>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              ${escapeHTML(pilot.notes)}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between font-mono text-[11px] text-slate-500">
+            <span>CASKET LINK: AIR-GAPPED</span>
+            <span class="text-teal-400">PRINTER READY</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openPilotModal(pilotId = null) {
+      const modal = document.getElementById('pilotModal');
+      const deleteBtn = document.getElementById('deletePilotBtn');
+      const title = document.getElementById('pilotModalTitle');
+
+      if (pilotId) {
+        const p = state.pilots.find(x => x.id === pilotId);
+        if (!p) return;
+        title.textContent = `EDIT BAY // ${p.callsign}`;
+        document.getElementById('pilotId').value = p.id;
+        document.getElementById('pilotCallsign').value = p.callsign;
+        document.getElementById('pilotName').value = p.name;
+        document.getElementById('pilotFrame').value = p.frame;
+        document.getElementById('pilotLL').value = p.ll;
+        document.getElementById('pilotMechName').value = p.mechName;
+        document.getElementById('statHull').value = p.hull;
+        document.getElementById('statAgi').value = p.agi;
+        document.getElementById('statSys').value = p.sys;
+        document.getElementById('statEng').value = p.eng;
+        document.getElementById('pilotNotes').value = p.notes;
+        deleteBtn.classList.remove('hidden');
+      } else {
+        title.textContent = 'REGISTER NEW LANCER BAY';
+        document.getElementById('pilotForm').reset();
+        document.getElementById('pilotId').value = '';
+        document.getElementById('pilotLL').value = 3;
+        deleteBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closePilotModal() {
+      document.getElementById('pilotModal').classList.add('hidden');
+    }
+
+    function savePilot(e) {
+      e.preventDefault();
+      const id = document.getElementById('pilotId').value;
+      const pilotData = {
+        id: id || 'p_' + Date.now(),
+        callsign: document.getElementById('pilotCallsign').value.trim().toUpperCase(),
+        name: document.getElementById('pilotName').value.trim(),
+        frame: document.getElementById('pilotFrame').value.trim().toUpperCase(),
+        ll: parseInt(document.getElementById('pilotLL').value, 10) || 3,
+        mechName: document.getElementById('pilotMechName').value.trim().toUpperCase(),
+        hull: parseInt(document.getElementById('statHull').value, 10) || 0,
+        agi: parseInt(document.getElementById('statAgi').value, 10) || 0,
+        sys: parseInt(document.getElementById('statSys').value, 10) || 0,
+        eng: parseInt(document.getElementById('statEng').value, 10) || 0,
+        notes: document.getElementById('pilotNotes').value.trim()
+      };
+
+      if (id) {
+        const idx = state.pilots.findIndex(x => x.id === id);
+        if (idx !== -1) state.pilots[idx] = pilotData;
+      } else {
+        state.pilots.push(pilotData);
+      }
+
+      saveState();
+      renderHangar();
+      closePilotModal();
+      showToast(`SCHEMATIC SAVED: ${pilotData.callsign}`);
+    }
+
+    function deletePilot() {
+      const id = document.getElementById('pilotId').value;
+      if (!id) return;
+      state.pilots = state.pilots.filter(x => x.id !== id);
+      saveState();
+      renderHangar();
+      closePilotModal();
+      showToast('LANCER BAY CLEARED');
+    }
+
+    // ==================== BACKUP & RESET UTILITIES ====================
+    function exportCampaignData() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'operation_quiet_star_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CAMPAIGN JSON EXPORTED');
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function confirmResetData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderAll();
+      closeResetModal();
+      showToast('TERMINAL RESTORED TO DEFAULTS');
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Boot Terminal
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
